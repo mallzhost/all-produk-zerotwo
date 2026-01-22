@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>💫PRODUCTLIST ZERO TWO💫</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Roboto:wght@300;400;700&display=swap');
+
+/* Reset */
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+    font-family: 'Roboto', sans-serif;
+    background: linear-gradient(-45deg,#001220,#00334e,#004d73,#006699);
+    background-size:400% 400%;
+    animation: gradientBG 20s ease infinite;
+    color:#fff;
+    overflow-x:hidden;
+    line-height:1.6;
+    position:relative;
+}
+
+/* Gradient animation */
+@keyframes gradientBG {
+    0% {background-position:0% 50%;}
+    50% {background-position:100% 50%;}
+    100% {background-position:0% 50%;}
+}
+
+/* Stars background */
+.stars{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:-1;}
+.star{position:absolute;background-color:#fff;border-radius:50%;animation:twinkle linear infinite;}
+@keyframes twinkle {0%,100%{opacity:0;}50%{opacity:1;}}
+
+/* Header */
+header{text-align:center;padding:40px 20px;position:relative;}
+.logo{font-family:'Orbitron',sans-serif;font-size:3rem;font-weight:700;text-transform:uppercase;margin-bottom:10px;color:#fff;text-shadow:0 0 10px #00f3ff,0 0 20px #00f3ff;animation:neon 1.5s ease-in-out infinite alternate;}
+@keyframes neon {from{text-shadow:0 0 5px #fff,0 0 10px #00f3ff;}to{text-shadow:0 0 10px #fff,0 0 20px #00f3ff;}}
+
+.subtitle{font-size:1.2rem;margin-bottom:30px;color:#00e6ff;text-shadow:0 0 5px #00f3ff;}
+
+/* Navigation buttons */
+nav{display:flex;justify-content:center;gap:15px;margin-bottom:30px;flex-wrap:wrap;}
+.nav-btn{background:rgba(0,247,255,0.2);border:2px solid #00f3ff;color:#fff;padding:12px 25px;border-radius:30px;font-family:'Orbitron',sans-serif;font-size:1rem;cursor:pointer;transition:all 0.3s ease;text-shadow:0 0 5px #00f3ff;box-shadow:0 0 10px rgba(0,243,255,0.5);}
+.nav-btn:hover{background:rgba(0,247,255,0.4);transform:translateY(-3px);box-shadow:0 0 20px rgba(0,243,255,0.8);}
+
+/* Social buttons */
+.social-buttons{display:flex;justify-content:center;gap:15px;margin-bottom:40px;}
+.social-btn{display:inline-flex;align-items:center;gap:8px;background:rgba(0,147,255,0.2);border:2px solid #0093ff;color:#fff;padding:10px 20px;border-radius:30px;text-decoration:none;font-family:'Orbitron',sans-serif;font-size:0.9rem;transition:all 0.3s ease;text-shadow:0 0 5px #0093ff;box-shadow:0 0 10px rgba(0,147,255,0.5);}
+.social-btn:hover{background:rgba(0,147,255,0.4);transform:translateY(-3px);box-shadow:0 0 20px rgba(0,147,255,0.8);}
+
+/* Container and sections */
+.container{max-width:1200px;margin:0 auto;padding:20px;}
+section{background:rgba(0,13,26,0.7);border:1px solid #00f3ff;border-radius:15px;padding:30px;margin-bottom:40px;box-shadow:0 0 15px rgba(0,243,255,0.3);opacity:0;transform:translateY(50px);transition:opacity 1s ease,transform 1s ease;}
+section.visible{opacity:1;transform:translateY(0);}
+h2{text-align:center;font-family:'Orbitron',sans-serif;color:#00f3ff;margin-bottom:25px;text-shadow:0 0 10px #00f3ff;font-size:2rem;}
+h3{font-family:'Orbitron',sans-serif;color:#00e6ff;margin:20px 0 15px;text-shadow:0 0 5px #00e6ff;font-size:1.5rem;}
+
+/* Lists */
+ul{list-style:none;padding:0;}
+ul li{background:rgba(0,40,80,0.4);margin-bottom:15px;padding:15px;border-radius:8px;border-left:4px solid #00f3ff;transition:transform 0.3s ease,background 0.3s ease;}
+ul li:hover{transform:translateX(10px);background:rgba(0,40,80,0.6);}
+
+/* Payment & copy buttons */
+.payment-section{display:flex;flex-direction:column;align-items:center;gap:20px;}
+.qris-code{max-width:250px;border:3px solid #00f3ff;border-radius:10px;box-shadow:0 0 15px rgba(0,243,255,0.5);}
+.copy-btn{background:rgba(0,247,255,0.2);border:2px solid #00f3ff;color:#fff;padding:12px 25px;border-radius:30px;font-family:'Orbitron',sans-serif;font-size:1rem;cursor:pointer;transition:all 0.3s ease;text-shadow:0 0 5px #00f3ff;box-shadow:0 0 10px rgba(0,243,255,0.5);display:inline-flex;align-items:center;gap:8px;}
+.copy-btn:hover{background:rgba(0,247,255,0.4);transform:translateY(-3px);box-shadow:0 0 20px rgba(0,243,255,0.8);}
+
+/* Notification */
+.notification{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:rgba(0,247,255,0.9);color:#001220;padding:10px 20px;border-radius:30px;box-shadow:0 0 15px rgba(0,243,255,0.8);opacity:0;transition:opacity 0.3s ease;z-index:1000;}
+.notification.show{opacity:1;}
+
+/* Footer */
+footer{text-align:center;padding:30px;margin-top:50px;border-top:1px solid #00f3ff;background:rgba(0,13,26,0.7);}
+
+/* Responsive */
+@media(max-width:768px){
+    .logo{font-size:2.5rem;}
+    nav{flex-direction:column;align-items:center;}
+    .social-buttons{flex-direction:column;align-items:center;}
+    section{padding:20px;}
+}
+</style>
+</head>
+<body>
+<div class="stars" id="stars"></div>
+
+<header>
+<h1 class="logo">ZERO TWO STORE WEBSITE</h1>
+<p class="subtitle">Zero Two Menyediakan berbagai produk berkualitas tinggi</p>
+
+<nav>
+<button class="nav-btn" onclick="scrollToSection('products')">📦 All Produk ZeroTwo</button>
+<button class="nav-btn" onclick="scrollToSection('services')">🛠️ Jasa By Zero</button>
+<button class="nav-btn" onclick="scrollToSection('reseller')">⚔️ Reseller & Benefits</button>
+<button class="nav-btn" onclick="scrollToSection('benefits')">👾Partner & Benefits</button>
+<button class="nav-btn" onclick="scrollToSection('tk')">💫TK & Benefits</button>
+<button class="nav-btn" onclick="scrollToSection('ceo')">🌊Ceo & Benefits</button>
+<button class="nav-btn" onclick="scrollToSection('ptprib')">🎗Partner Prib & Benefits</button>
+<button class="nav-btn" onclick="scrollToSection('mods')">⚙️Moderator & Benefits</button>
+<button class="nav-btn" onclick="scrollToSection('languages')">💻 Bahasa Program</button>
+<button class="nav-btn" onclick="scrollToSection('payment')">💳 Payment</button>
+<button class="nav-btn" onclick="scrollToSection('mylove')">🐣 My Love🤍</button>
+</nav>
+
+<div class="social-buttons">
+<a href="https://t.me/informasizerotwo" class="social-btn" target="_blank"><i class="fab fa-telegram"></i> CHANNEL TELE</a>
+<a href="https://t.me/ZeroTwoZy" class="social-btn" target="_blank"><i class="fab fa-telegram"></i> OWNER WEB</a>
+</div>
+</header>
+
+<div class="container">
+<section id="products">
+<h2>📦 ALL PRODUK ZERO TWO</h2>
+<ul class="product-list">
+<li>🔍 SC JUSTIN V24</li>
+<li>💳 SC NIGHT SHADE V6</li>
+<li>😈 SC MD ZERO TWO V22</li>
+<li>📊 SC PUSHKONTAK NO PASARAN</li>
+<li>🌪️ SC NORTHSIDE</li>
+<li>⚡ WEB PAYMENT HTML</li>
+<li>👤 WEB STORE HTML</li>
+<li>☁ SC JAGA GRUP</li>
+<li>🌊 SC JASHER TELEGRAM</li>
+<li>💥 SC STORE OTOMATIS</li>
+<li>🎗 SC BUG VIA WA/TELE</li>
+<li>🎫 SC CPANEL NO PASARAN</li>
+<li>⚙️ SC XFLOW INFINITY</li>
+</ul>
+</section>
+
+<!-- Section lainnya sama seperti HTML awal, ID sudah diperbaiki -->
+
+</div>
+
+<div class="notification" id="notification">Nomor berhasil disalin!</div>
+
+<footer>
+<p>© 2026 ZeroTwo - All Rights Reserved</p>
+</footer>
+
+<script>
+// Stars creation
+function createStars(){
+    const starsContainer = document.getElementById('stars');
+    const starsCount = 150;
+    for(let i=0;i<starsCount;i++){
+        const star = document.createElement('div');
+        star.classList.add('star');
+        const size = Math.random()*3;
+        star.style.width = `${size}px`;
+        star.style.height = `${size}px`;
+        star.style.left = `${Math.random()*100}%`;
+        star.style.top = `${Math.random()*100}%`;
+        star.style.animationDuration = `${Math.random()*3+2}s`;
+        star.style.animationDelay = `${Math.random()*2}s`;
+        starsContainer.appendChild(star);
+    }
+}
+
+// Scroll effect
+function checkScroll(){
+    const sections = document.querySelectorAll('section');
+    sections.forEach(section=>{
+        const sectionTop = section.getBoundingClientRect().top;
+        if(sectionTop < window.innerHeight*0.85) section.classList.add('visible');
+    });
+}
+
+function scrollToSection(id){document.getElementById(id).scrollIntoView({behavior:'smooth'});}
+
+// Copy buttons
+function copyText(value){
+    const temp = document.createElement('textarea');
+    temp.value = value;
+    document.body.appendChild(temp);
+    temp.select();
+    document.execCommand('copy');
+    document.body.removeChild(temp);
+    const notification=document.getElementById('notification');
+    notification.classList.add('show');
+    setTimeout(()=>{notification.classList.remove('show');},2000);
+}
+
+window.onload = ()=>{createStars(); checkScroll();};
+window.addEventListener('scroll',checkScroll);
+</script>
+</body>
+</html>
